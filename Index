@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Grace, Faith &amp; Sovereignty — Study Hub</title>
+<style>
+  :root {
+    --bg: #0f0d0c;
+    --bg-glow: radial-gradient(circle at 20% 0%, #2a1c12 0%, #14100e 52%, #0c0a09 100%);
+    --surface: #1b1715;
+    --surface-2: #241e1a;
+    --surface-3: #2e2620;
+    --ink: #f4ece1;
+    --muted: #b8aa99;
+    --lead: #070606;
+    --border: #4a3b2c;
+    --border-bright: #7d6241;
+    --amber: #e2a23b;
+    --amber-soft: rgba(226, 162, 59, 0.14);
+    --ruby: #c93338;
+    --ruby-soft: rgba(201, 51, 56, 0.16);
+    --steel: #9fb0be;
+    --steel-soft: rgba(159, 176, 190, 0.14);
+    --ivory: #e8e1d5;
+    --emerald: #4b946a;
+    --emerald-soft: rgba(75, 148, 106, 0.16);
+    --violet: #9e7cb5;
+    --violet-soft: rgba(158, 124, 181, 0.16);
+    --shadow: 0 6px 22px rgba(0, 0, 0, 0.52);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    background: var(--bg-glow);
+    color: var(--ink);
+    line-height: 1.58;
+    min-height: 100vh;
+  }
+  /* Top leaded stained-glass header */
+  header.topbar {
+    background: linear-gradient(90deg, #120d0c 0%, #2a1814 35%, #3c2714 55%, #1e1815 100%);
+    border-bottom: 4px solid var(--lead);
+    box-shadow: inset 0 -2px 0 var(--amber), 0 4px 18px rgba(0,0,0,0.65);
+    padding: 16px 22px;
+    position: sticky;
+    top: 0;
+    z-index: 60;
+  }
+  .topbar-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.32rem;
+    color: var(--amber);
+    letter-spacing: 0.03em;
+    text-shadow: 0 1px 6px rgba(226,162,59,0.28);
+  }
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  /* Segmented mode switch */
+  .mode-switch {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    background: var(--lead);
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--border-bright);
+  }
+  .mode-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 0.86rem;
+    padding: 7px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: 0.16s ease;
+  }
+  .mode-btn:hover { color: var(--ink); background: var(--surface-2); }
+  .mode-btn.active {
+    background: linear-gradient(180deg, #3c2a18, #271c12);
+    color: var(--amber);
+    border-color: var(--amber);
+    font-weight: 700;
+    box-shadow: 0 0 10px rgba(226,162,59,0.18);
+  }
+  main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px 20px 64px;
+  }
+  .hidden { display: none !important; }
+  /* Leaded glass hero */
+  .hero {
+    background:
+      linear-gradient(135deg, rgba(201,51,56,0.20) 0%, rgba(226,162,59,0.14) 50%, rgba(159,176,190,0.12) 100%),
+      var(--surface);
+    border: 2px solid var(--border-bright);
+    box-shadow: inset 0 0 0 2px var(--lead), var(--shadow);
+    border-radius: 14px;
+    padding: 24px 26px;
+    margin-bottom: 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(90deg, transparent, transparent 180px, rgba(7,6,6,0.45) 180px, rgba(7,6,6,0.45) 183px);
+    pointer-events: none;
+  }
+  .hero > * { position: relative; z-index: 1; }
+  .hero h2 { margin: 0 0 8px; font-size: 1.55rem; color: var(--ivory); }
+  .hero p { margin: 0; color: var(--muted); max-width: 78ch; font-size: 0.95rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 22px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: inset 0 0 0 1px var(--lead), var(--shadow);
+    border-radius: 11px;
+    padding: 16px 18px;
+  }
+  .card h3 { margin: 0 0 6px; font-size: 1.05rem; color: var(--amber); }
+  .card p { margin: 0; font-size: 0.89rem; color: var(--muted); }
+  .tile {
+    background: linear-gradient(160deg, var(--surface-2), var(--surface));
+    border: 1px solid var(--border-bright);
+    box-shadow: inset 0 0 0 2px var(--lead), var(--shadow);
+    border-radius: 11px;
+    padding: 16px 18px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    color: var(--ink);
+    transition: transform 0.14s ease, border-color 0.14s ease;
+  }
+  .tile:hover { transform: translateY(-2px); border-color: var(--amber); }
+  .tile .count { font-size: 1.75rem; font-weight: 700; line-height: 1.1; margin-bottom: 4px; }
+  .tile .title { font-size: 0.98rem; font-weight: 700; color: var(--ivory); margin-bottom: 4px; }
+  .tile .desc { font-size: 0.81rem; color: var(--muted); }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    border: 1px solid var(--border-bright);
+    background: var(--surface-2);
+    color: var(--ivory);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: 0.14s;
+  }
+  .pill:hover, .pill.active {
+    background: var(--amber-soft);
+    border-color: var(--amber);
+    color: var(--amber);
+    font-weight: 700;
+  }
+  /* Filter bar */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 12px;
+    border-radius: 10px;
+  }
+  input[type="text"], select {
+    background: var(--lead);
+    color: var(--ink);
+    border: 1px solid var(--border-bright);
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 0.86rem;
+  }
+  input[type="text"] { flex: 1; min-width: 210px; }
+  /* Hinge Cards */
+  .hinge-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 14px;
+  }
+  .hinge-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--amber);
+    box-shadow: inset 0 0 0 1px var(--lead), var(--shadow);
+    border-radius: 10px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: border-color 0.14s, transform 0.14s;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .hinge-card:hover { border-color: var(--amber); transform: translateY(-2px); }
+  .hinge-card.lane-shared { border-top-color: var(--steel); }
+  .hinge-card.lane-pa { border-top-color: var(--emerald); }
+  .hinge-card.lane-cp { border-top-color: var(--ruby); }
+  .hinge-card.lane-ca { border-top-color: var(--amber); }
+  .hinge-card.lane-tension { border-top-color: var(--ruby); }
+  .hinge-card.lane-grammar { border-top-color: var(--violet); }
+  .hc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .hc-ref { font-size: 1.04rem; font-weight: 700; color: var(--ivory); }
+  .hc-summary { font-size: 0.88rem; color: var(--ink); margin: 0; }
+  .hc-line { font-size: 0.81rem; color: var(--muted); margin: 0; }
+  .hc-line strong { color: var(--steel); }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border: 1px solid var(--border-bright);
+    white-space: nowrap;
+  }
+  .b-shared { background: var(--steel-soft); color: var(--steel); border-color: #5b6d7c; }
+  .b-pa { background: var(--emerald-soft); color: #8ad3a8; border-color: #4b946a; }
+  .b-cp { background: var(--ruby-soft); color: #f09598; border-color: #c93338; }
+  .b-ca { background: var(--amber-soft); color: var(--amber); border-color: #b47d26; }
+  .b-tension { background: var(--ruby-soft); color: #f4a4a6; border-color: #c93338; }
+  .b-grammar { background: var(--violet-soft); color: #cbb2dc; border-color: #9e7cb5; }
+  .cpa {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.76rem;
+    background: var(--lead);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 6px;
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+  }
+  .dot-Y { color: #7ed6a1; font-weight: 700; }
+  .dot-Q { color: #e9b95a; font-weight: 700; }
+  .dot-N { color: #e6767a; font-weight: 700; }
+  .lens-foot {
+    border-top: 1px dashed var(--border);
+    padding-top: 6px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .arc-section { margin-bottom: 26px; }
+  .arc-head {
+    display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
+    border-bottom: 2px solid var(--border-bright);
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+  }
+  .arc-head h3 { margin: 0; color: var(--amber); font-size: 1.15rem; }
+  .arc-head span { font-size: 0.83rem; color: var(--muted); }
+  /* Postscript bar */
+  .postscript-bar {
+    margin-top: 30px;
+    border: 1px dashed var(--amber);
+    background: var(--amber-soft);
+    border-radius: 11px;
+    padding: 14px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .btn {
+    border: 1px solid var(--border-bright);
+    background: var(--surface-2);
+    color: var(--ivory);
+    padding: 7px 13px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn:hover { border-color: var(--amber); color: var(--amber); }
+  .btn-ruby { background: var(--ruby); border-color: #e25a5f; color: #fff; }
+  .btn-ruby:hover { background: #a8282c; color: #fff; }
+  /* Drawer */
+  .backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.62); z-index: 90; }
+  .backdrop.open { display: block; }
+  .drawer {
+    position: fixed; top: 0; right: -490px; width: min(470px, 100vw); height: 100vh;
+    background: #171311; border-left: 3px solid var(--amber); z-index: 100;
+    padding: 22px 24px 42px; overflow-y: auto; transition: right 0.22s ease;
+    box-shadow: -8px 0 30px rgba(0,0,0,0.72);
+  }
+  .drawer.open { right: 0; }
+  .drawer h3 { margin: 8px 0 6px; color: var(--amber); font-size: 1.35rem; }
+  .drawer-sec { border-top: 1px solid var(--border); padding-top: 11px; margin-top: 11px; }
+  .drawer-sec h4 { margin: 0 0 4px; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--steel); }
+  .drawer-sec p { margin: 0; font-size: 0.89rem; color: var(--ink); }
+  .quote-box { border-left: 4px solid var(--ruby); background: var(--ruby-soft); padding: 12px 16px; border-radius: 0 8px 8px 0; font-style: italic; margin: 12px 0; color: var(--ivory); }
+  .toast { position: fixed; bottom: 18px; right: 18px; background: var(--amber); color: var(--lead); font-weight: 700; padding: 8px 14px; border-radius: 8px; font-size: 0.84rem; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 200; }
+  .toast.show { opacity: 1; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { color: var(--amber); background: var(--surface-2); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .table-wrap { overflow-x: auto; }
+  @media (max-width: 680px) {
+    .hinge-grid { grid-template-columns: 1fr; }
+    main { padding: 16px 12px 52px; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <h1>Grace, Faith &amp; Sovereignty</h1>
+      <p>Exegetical Study Hub · 128 Context-Audited Passages</p>
+    </div>
+    <div class="mode-switch" role="tablist">
+      <button class="mode-btn active" data-tab="overview" onclick="showTab('overview')">Overview</button>
+      <button class="mode-btn" data-tab="debate" onclick="showTab('debate')">Debate Map</button>
+      <button class="mode-btn" data-tab="arcs" onclick="showTab('arcs')">Book &amp; Arc View</button>
+      <button class="mode-btn" data-tab="lens" onclick="showTab('lens')">Lens Audit</button>
+      <button class="mode-btn" data-tab="postscript" onclick="showTab('postscript')">You Were Predestined To Read This...</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 1. OVERVIEW (DEFAULT LANDING) -->
+  <section id="tab-overview">
+    <div class="hero">
+      <h2>Three Traditions, One Text, Zero Scoreboards</h2>
+      <p>A context-first study hub mapping how <strong>Calvinist (C)</strong>, <strong>Provisionist / Traditionalist (P)</strong>, and <strong>Arminian (A)</strong> readings interact across 128 passages of Scripture—highlighting shared ground, real coalitions, discourse tensions, and lexical hinges without framing any passage as a win or loss.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>Calvinist (C)</h3>
+        <p>Emphasizes unconditional election, monergistic regeneration, definite atonement, and perseverance of the elect.</p>
+      </div>
+      <div class="card">
+        <h3 style="color:#8ad3a8">Provisionist / Traditionalist (P)</h3>
+        <p>Emphasizes universal provision in Christ, genuine gospel-enabled response, and—typically—eternal security for believers.</p>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--steel)">Arminian (A)</h3>
+        <p>Emphasizes universal prevenient grace, conditional election grounded in foreknowledge, and conditional security warnings.</p>
+      </div>
+    </div>
+
+    <h3 style="color:var(--amber);margin:0 0 10px;font-size:1.05rem">Coalition Tiles — Click Any Tile to Open the Debate Map</h3>
+    <div class="grid-4" id="coalitionTiles"></div>
+
+    <div class="card" style="margin-bottom:20px">
+      <h3 style="margin-top:0">Canonical Context Quick-Launch</h3>
+      <p style="margin-bottom:12px">Jump directly into a full chapter arc so isolated clauses are always read inside their surrounding argument.</p>
+      <div class="pill-row" id="arcPills"></div>
+    </div>
+
+    <div class="postscript-bar">
+      <div>
+        <strong style="color:var(--amber)">Still Calvinist?:</strong>
+      </div>
+      <button class="btn btn-ruby" onclick="showTab('postscript')">You Were Predestined to Read This... →</button>
+    </div>
+  </section>
+
+  <!-- 2. DEBATE MAP (HINGE CARDS) -->
+  <section id="tab-debate" class="hidden">
+    <div class="controls">
+      <input type="text" id="qSearch" placeholder="Search verse, Greek/Hebrew, hinge phrase, or context..." oninput="renderDebate()" />
+      <select id="fCoalition" onchange="renderDebate()">
+        <option value="">All Coalition Lanes</option>
+      </select>
+      <select id="fCamp" onchange="renderDebate()">
+        <option value="">All Camps (C · P · A)</option>
+        <option value="P_Y">Provisionist / Traditionalist — Affirms (P●)</option>
+        <option value="P_Q">Provisionist / Traditionalist — Qualifies (P◐)</option>
+        <option value="C_Y">Calvinist — Affirms (C●)</option>
+        <option value="C_Q">Calvinist — Qualifies (C◐)</option>
+        <option value="A_Y">Arminian — Affirms (A●)</option>
+        <option value="A_Q">Arminian — Qualifies (A◐)</option>
+      </select>
+      <select id="fAuthor" onchange="renderDebate()">
+        <option value="">All Authors</option>
+      </select>
+      <label style="font-size:0.82rem;color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer">
+        <input type="checkbox" id="toggleLens" onchange="renderDebate()" /> Show T.U.L.I.P. / G.A.R.D.E.N. Footnote
+      </label>
+    </div>
+    <p style="font-size:0.82rem;color:var(--muted);margin:0 0 12px" id="debateCount"></p>
+    <div class="hinge-grid" id="debateGrid"></div>
+  </section>
+
+  <!-- 3. BOOK & ARC VIEW -->
+  <section id="tab-arcs" class="hidden">
+    <div class="card" style="margin-bottom:18px">
+      <h3 style="margin-top:0">Book &amp; Arc View</h3>
+      <p>Passages grouped by major canonical discourse so paired texts stay side by side inside the same sermon, sentence, or letter.</p>
+      <div class="controls" style="margin:12px 0 8px;padding:10px">
+        <input type="text" id="arcSearch" placeholder="Search passages by ref, summary, Greek/Hebrew, or context..." oninput="renderArcs()" />
+        <button class="btn" onclick="document.getElementById('arcSearch').value='';selectedArc='';renderArcs()">Clear</button>
+      </div>
+      <div class="pill-row" style="margin-top:10px" id="arcFilterPills"></div>
+      <p style="font-size:0.82rem;color:var(--muted);margin:10px 0 0" id="arcCount"></p>
+    </div>
+    <div id="arcsContainer"></div>
+  </section>
+
+  <!-- 4. LENS AUDIT (T.U.L.I.P. & G.A.R.D.E.N. + LEXICON) -->
+  <section id="tab-lens" class="hidden">
+    <div class="grid-2">
+      <div class="card">
+        <h3>T.U.L.I.P. Coverage (Secondary Lens)</h3>
+        <div id="tulipLens"></div>
+      </div>
+      <div class="card">
+        <h3>G.A.R.D.E.N. Coverage (Secondary Lens)</h3>
+        <div id="gardenLens"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:20px">
+      <h3>3-Camp Doctrine Matrix</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Doctrine</th><th>Calvinist (C)</th><th>Provisionist / Traditionalist (P)</th><th>Arminian (A)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Human Condition</strong></td><td>Total inability until monergistically regenerated.</td><td>Corrupted by sin; responds when enabled by the gospel/Spirit.</td><td>Total depravity; enabled by universal prevenient grace.</td></tr>
+            <tr><td><strong>Election</strong></td><td>Unconditional individual choice before creation.</td><td>Corporate election in Christ; individual entry via faith.</td><td>Conditional election grounded in foreknowledge of faith.</td></tr>
+            <tr><td><strong>Atonement Scope</strong></td><td>Definite / limited to the elect.</td><td>Universal provision; applied by faith.</td><td>Universal provision; applied by faith.</td></tr>
+            <tr><td><strong>Grace &amp; Calling</strong></td><td>Effectual / irresistible call for the elect.</td><td>Resistible gospel call; God draws all via cross &amp; Word.</td><td>Resistible prevenient grace enabling response.</td></tr>
+            <tr><td><strong>Security</strong></td><td>Perseverance of the saints.</td><td>Typically affirms eternal security (varied nuances).</td><td>Conditional security; real apostasy warnings.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <h3 style="color:var(--amber);margin:0 0 10px">Greek &amp; Hebrew Lexicon (15 Key Terms)</h3>
+    <div class="grid-3" id="lexGrid"></div>
+  </section>
+
+  <!-- 5. POSTSCRIPT (STRICTLY QUARANTINED) -->
+  <section id="tab-postscript" class="hidden">
+    <div class="hero" style="border-color:var(--ruby)">
+      <h2>You Were Predestined to Read This...</h2>
+      <p>A self-contained, lighthearted-but-serious, arguing against strict five-point Calvinism. Nothing on this page modifies any neutral grouping, count, or reading anywhere else in the hub.</p>
+    </div>
+    <div class="card" style="margin-bottom:16px">
+      <h3>The Opening Paradox</h3>
+      <div class="quote-box">If five-point Calvinism is true, you didn't freely choose to click this tab—it was decreed before the foundation of the world. And if it bothers you, I was apparently decreed to write it anyway.</div>
+      <p>The sharpest biblical pushback against five-point Calvinism comes from letting plain commands, universal promises, and covenant warnings carry their full weight without redefining words like <em>"all," "world," "desires,"</em> and <em>"resist."</em></p>
+    </div>
+    <div class="grid-2">
+      <div class="card"><h3>1. On Limit
